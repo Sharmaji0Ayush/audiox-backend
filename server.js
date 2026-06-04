@@ -106,8 +106,9 @@ io.on("connection", (socket) => {
     }
 });
 
-// Koyeb injects its own PORT environment variable automatically
+// Force the code to prioritize the container's environment port
 const PORT = process.env.PORT || 8080;
-server.listen(PORT, () => {
-    console.log(`AudioX running on port ${PORT}`);
+
+server.listen(PORT, "0.0.0.0", () => {
+    console.log(`Smart Auto-DJ Server Running on port ${PORT}`);
 });
